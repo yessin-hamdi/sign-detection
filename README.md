@@ -121,6 +121,30 @@ The correctly named share is lower than on validation (93.5%), as expected since
 - The classifier's 32x32 input limits how well it can read digits and small pictograms.
 - Everything was trained and tested on German signs only, with small validation and test sets (184 and 200 signs), so the exact percentages carry some uncertainty.
 
+## How to run
+
+```bash
+git clone https://github.com/yessin-hamdi/sign-detection.git
+cd sign-detection
+
+python -m venv venv
+source venv/bin/activate        # Linux/macOS
+# source venv/Scripts/activate  # Windows (Git Bash)
+
+# Install PyTorch for your machine first (CPU or your CUDA version):
+# see https://pytorch.org/get-started/locally/
+pip install -r requirements.txt
+```
+
+**Data.** Download the German Traffic Sign Detection Benchmark (the
+`FullIJCNN2013` archive) from the [GTSDB page](https://benchmark.ini.rub.de/gtsdb_dataset.html)
+and unzip it into `data/FullIJCNN2013/`.
+
+**Order.** Run the notebooks in `notebook/` in order: 01 and 02 prepare
+the dataset, 04 analyses the detector, 05 runs the full pipeline.
+Notebook 03 trains YOLO on Google Colab with a GPU; you can skip it,
+since the trained weights are already in `models/`.
+
 ## Project structure
 
 ```
