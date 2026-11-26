@@ -3,6 +3,7 @@
 This project detects and identifies traffic signs in real road scenes. It works in two stages: a YOLO26n detector finds where the signs are, then the CNN classifier I built in a previous project tells which sign each one is, out of 43 classes. When the classifier is not confident enough, the sign is reported as "unknown" instead of guessed.
 
 On the test set, the full pipeline correctly names 91% of the signs and shows a wrong sign for none of them.
+![Pipeline output: signs detected by YOLO and identified by the CNN](assets/pipeline_example.png)
 
 ## How the pipeline works
 
